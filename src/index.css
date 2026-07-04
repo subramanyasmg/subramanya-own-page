@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Enable Tailwind's `dark:` variant via a `.dark` class on <html> (set by
+   ThemeContext / the inline anti-flash script in index.html) instead of the
+   v4 default of following prefers-color-scheme directly — this lets users
+   override the OS preference with an explicit light/dark choice. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Shared "magnetic" easing curve for premium hover/press interactions. */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Smooth, non-jarring theme switches. */
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Respect users who've asked the OS to reduce motion: disable all
+   animations/transitions app-wide rather than tuning each one individually. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Consistent, visible keyboard-focus indicator for every interactive
+   element, independent of each component's own styling. */
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* --- Hero entrance --------------------------------------------------- */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: fade-in-up 0.8s var(--ease-premium) both;
+}
+
+.animate-hero-in-1 {
+  animation-delay: 0.05s;
+}
+
+.animate-hero-in-2 {
+  animation-delay: 0.15s;
+}
+
+.animate-hero-in-3 {
+  animation-delay: 0.25s;
+}
+
+/* --- Animated nav underline -------------------------------------------
+   A growing underline communicates hover/active state in addition to the
+   existing color + font-weight + aria-current treatment (never as the only
+   signal, to keep this readable for users who don't perceive color/motion). */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-premium);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --- Scroll-triggered reveal ------------------------------------------
+   Toggled by the Reveal component (via useInView) once an element enters
+   the viewport. Covered by the prefers-reduced-motion override above, so
+   reduced-motion users just get the final state almost immediately. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s var(--ease-premium),
+    transform 0.7s var(--ease-premium);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

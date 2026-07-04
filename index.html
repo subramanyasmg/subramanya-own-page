@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Applied before first paint to avoid a light/dark flash-of-incorrect-theme.
+      // Kept in sync with src/context/ThemeContext.tsx (same storage key + logic).
+      // Dark is the site default until a visitor explicitly picks light/system.
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          var isDark =
+            stored === "light"
+              ? false
+              : stored === "system"
+                ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                : true;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {
+          // localStorage may be unavailable (privacy mode); default to dark.
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Subramanya M — Advance Engineer, Application Design & Development. 16+ years building web and mobile applications with NodeJS, Python, Java, and PHP." />
+    <title>Subramanya M | Advance Engineer — Application Design & Development</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
